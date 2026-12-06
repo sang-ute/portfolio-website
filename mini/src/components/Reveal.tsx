@@ -5,6 +5,15 @@ import { motion, useInView, useReducedMotion, type Variants } from "framer-motio
 
 type Edge = "below" | "above";
 
+/**
+ * How the element flies in:
+ * - rise:  lifts up from below (or drops from above when scrolling up)
+ * - left / right: sweeps in from that side with a slight tilt
+ * - zoom:  pops forward from a smaller scale
+ * - flip:  swings up on its X axis like a card being turned over
+ */
+export type RevealVariant = "rise" | "left" | "right" | "zoom" | "flip";
+
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
@@ -14,6 +23,10 @@ interface RevealProps {
   distance?: number;
   /** Starting scale while hidden. */
   scale?: number;
+  /** Entrance style. */
+  variant?: RevealVariant;
+  /** Blur-to-sharp focus pull while entering. Skip on very large blocks. */
+  blur?: boolean;
   /**
    * How much of the element must be visible before it counts as "in view".
    * Keep the default ("some") for tall sections: a numeric ratio can never be
@@ -23,6 +36,7 @@ interface RevealProps {
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+const BLUR = "blur(10px)";
 
 /**
  * Bidirectional scroll reveal.
@@ -38,6 +52,8 @@ export function Reveal({
   delay = 0,
   distance = 40,
   scale = 0.985,
+  variant = "rise",
+  blur = true,
   amount = "some",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,17 +73,59 @@ export function Reveal({
   }
 
   const variants: Variants = {
-    hidden: (side: Edge) => ({
-      opacity: 0,
-      y: side === "above" ? -distance : distance,
-      scale,
-      transition: { duration: 0.35, ease: "easeIn" },
-    }),
+    hidden: (side: Edge) => {
+      const dir = side === "above" ? -1 : 1;
+      const base = {
+        opacity: 0,
+        filter: blur ? BLUR : "none",
+        transition: { duration: 0.35, ease: "easeIn" },
+      };
+      switch (variant) {
+        case "left":
+        case "right": {
+          const sign = variant === "left" ? -1 : 1;
+          return {
+            ...base,
+            x: sign * distance * 2.2,
+            y: dir * distance * 0.4,
+            rotate: sign * 2.5,
+            scale: 0.96,
+          };
+        }
+        case "zoom":
+          return { ...base, y: dir * distance * 0.5, scale: 0.82 };
+        case "flip":
+          return {
+            ...base,
+            y: dir * distance,
+            rotateX: dir * 28,
+            scale: 0.94,
+            transformPerspective: 1200,
+          };
+        default:
+          return { ...base, y: dir * distance, scale };
+      }
+    },
     shown: {
       opacity: 1,
+      x: 0,
       y: 0,
+      rotate: 0,
+      rotateX: 0,
       scale: 1,
-      transition: { duration: 0.85, delay, ease: EASE },
+      filter: blur ? "blur(0px)" : "none",
+      transition: {
+        duration: variant === "rise" ? 0.85 : 1,
+        delay,
+        ease: EASE,
+        // A slightly springy settle for the pop / flip entrances.
+        ...(variant === "zoom"
+          ? { scale: { type: "spring", stiffness: 260, damping: 18, delay } }
+          : {}),
+      },
+      // A lingering `filter` (even blur(0)) makes this a backdrop root and
+      // breaks liquid-glass children, so drop it once settled.
+      transitionEnd: { filter: "none" },
     },
   };
 
@@ -75,6 +133,7 @@ export function Reveal({
     <motion.div
       ref={ref}
       className={className}
+      style={{ transformOrigin: variant === "flip" ? "50% 100%" : undefined }}
       custom={edge}
       variants={variants}
       initial="hidden"

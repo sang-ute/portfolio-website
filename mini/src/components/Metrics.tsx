@@ -62,7 +62,7 @@ export function Metrics() {
           {telemetryData.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Reveal key={idx} delay={idx * 0.08} distance={28} amount={0.2} className="h-full">
+              <Reveal key={idx} variant="zoom" delay={idx * 0.09} distance={28} amount={0.2} className="h-full">
                 <div
                   className="h-full liquid-glass group relative flex flex-col justify-between rounded-xl p-5 transition-all duration-300 hover:-translate-y-1"
                 >

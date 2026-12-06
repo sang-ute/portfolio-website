@@ -67,13 +67,13 @@ export default function Home() {
       {/* Main content with SEO-compliant staggered scroll reveals */}
       <main className="relative z-10">
         <Hero ready={introDone} />
-        <Reveal distance={24}><Metrics /></Reveal>
-        <Reveal distance={24}><About onOpenResume={() => setResumeOpen(true)} /></Reveal>
-        <Reveal distance={24}><Experience /></Reveal>
-        <Reveal distance={24}><Projects /></Reveal>
-        <Reveal distance={24}><Skills /></Reveal>
-        <Reveal distance={24}><Education /></Reveal>
-        <Reveal distance={24}><Contact onNotify={showToast} /></Reveal>
+        <Reveal distance={24} blur={false}><Metrics /></Reveal>
+        <Reveal distance={24} blur={false}><About onOpenResume={() => setResumeOpen(true)} /></Reveal>
+        <Reveal distance={24} blur={false}><Experience /></Reveal>
+        <Reveal distance={24} blur={false}><Projects /></Reveal>
+        <Reveal distance={24} blur={false}><Skills /></Reveal>
+        <Reveal distance={24} blur={false}><Education /></Reveal>
+        <Reveal distance={24} blur={false}><Contact onNotify={showToast} /></Reveal>
       </main>
 
       {/* Footer */}

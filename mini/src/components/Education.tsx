@@ -4,6 +4,7 @@ import React from "react";
 import { GraduationCap, Award } from "lucide-react";
 import { EDUCATIONS, CERTIFICATIONS } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { RevealHeading, Words } from "./RevealHeading";
 
 export function Education() {
   const edu = EDUCATIONS[0];
@@ -22,10 +23,10 @@ export function Education() {
         </div>
 
         <div className="mb-10 max-w-2xl">
-          <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
-            Education &amp;{" "}
-            <span className="text-[var(--mut)]">certs.</span>
-          </h2>
+          <RevealHeading className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
+            <Words text="Education &" />{" "}
+            <span className="text-[var(--mut)]"><Words text="certs." /></span>
+          </RevealHeading>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
@@ -96,7 +97,7 @@ export function Education() {
 
             <div className="space-y-3">
               {CERTIFICATIONS.map((cert, idx) => (
-                <Reveal key={idx} delay={idx * 0.06} distance={28} amount={0.2}>
+                <Reveal key={idx} variant="right" delay={idx * 0.07} distance={24} amount={0.2}>
                   <div
                     className="flex items-center justify-between gap-4 rounded-xl border border-[var(--line)] px-4 py-3 transition-colors hover:bg-[var(--card)]"
                   >

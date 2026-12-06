@@ -5,6 +5,7 @@ import { Code, Layers, CloudLightning, Database, Wrench, Users, BarChart3, Check
 import { SKILL_CATEGORIES } from "@/data/portfolio";
 import { TechLogo } from "./TechLogos";
 import { Reveal } from "./Reveal";
+import { RevealHeading, Words } from "./RevealHeading";
 
 function getIcon(iconName: string) {
   const cls = "h-4 w-4 text-[var(--fg)]";
@@ -42,9 +43,10 @@ export function Skills() {
         </div>
 
         <div className="mb-10 max-w-2xl">
-          <h2 id="skills-heading" className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
-            Tech <span className="text-[var(--mut)]">stack.</span>
-          </h2>
+          <RevealHeading id="skills-heading" className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
+            <Words text="Tech" />{" "}
+            <span className="text-[var(--mut)]"><Words text="stack." /></span>
+          </RevealHeading>
           <p className="mt-4 text-sm leading-7 text-[var(--mut)] sm:text-base">
             Proficiencies across backend engineering, cloud native services on AWS, high-throughput microservices, and databases.
           </p>
@@ -90,7 +92,7 @@ export function Skills() {
               key={idx}
               className="liquid-glass group rounded-2xl p-6 sm:p-7"
             >
-              <Reveal delay={(idx % 3) * 0.08} distance={28} amount={0.2}>
+              <Reveal variant="flip" delay={(idx % 3) * 0.1} distance={32} amount={0.2}>
               <div className="mb-5 flex items-center gap-3">
                 <span className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--line)] bg-[var(--spot)]">
                   {getIcon(cat.icon)}

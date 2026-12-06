@@ -11,6 +11,7 @@ import {
 import { Briefcase, MapPin, Calendar, CheckCircle2 } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { RevealHeading, Words } from "./RevealHeading";
 
 /**
  * Experience as a scroll-driven timeline: a liquid-glass orb travels down the
@@ -82,10 +83,10 @@ export function Experience() {
         </div>
 
         <div className="mb-14 max-w-2xl">
-          <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
-            Work &amp;{" "}
-            <span className="text-[var(--mut)]">industry.</span>
-          </h2>
+          <RevealHeading className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
+            <Words text="Work &" />{" "}
+            <span className="text-[var(--mut)]"><Words text="industry." /></span>
+          </RevealHeading>
           <p className="mt-4 text-sm leading-7 text-[var(--mut)] sm:text-base">
             Professional software engineering tenure contributing to production SaaS platforms and distributed cloud systems.
           </p>
@@ -132,7 +133,7 @@ export function Experience() {
                     className={`tl-node absolute top-7 -left-[35px] sm:-left-[47px] lg:-left-[63px] ${lit ? "is-lit" : ""}`}
                   />
 
-                  <Reveal delay={0.05} distance={28} amount={0.2}>
+                  <Reveal variant="right" delay={0.05} distance={32} amount={0.15}>
                     <article className={`editorial-card tl-card rounded-2xl p-6 sm:p-8 ${lit ? "is-lit" : ""}`}>
                       {/* Meta row */}
                       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">

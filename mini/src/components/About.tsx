@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowUpRight, Eye, ShieldCheck, Zap, Database, CheckCircle2, Award } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { RevealHeading, Words } from "./RevealHeading";
 import { CountUp } from "./CountUp";
 
 interface AboutProps {
@@ -53,10 +54,10 @@ export function About({ onOpenResume }: AboutProps) {
 
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 items-center">
           <div>
-            <h2 className="max-w-3xl text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
-              I build what&apos;s{" "}
-              <span className="text-[var(--mut)]">under the surface.</span>
-            </h2>
+            <RevealHeading className="max-w-3xl text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
+              <Words text="I build what's" />{" "}
+              <span className="text-[var(--mut)]"><Words text="under the surface." /></span>
+            </RevealHeading>
             <div className="mt-6 flex items-center gap-4">
               <span className="h-px w-12 bg-[var(--fg)]" />
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--mut)]">
@@ -124,7 +125,7 @@ export function About({ onOpenResume }: AboutProps) {
         {/* 4 Graphical Metric Boxes */}
         <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {highlights.map((item, idx) => (
-            <Reveal key={item.label} delay={idx * 0.08} distance={28} amount={0.2} className="h-full">
+            <Reveal key={item.label} variant="flip" delay={idx * 0.09} distance={36} amount={0.2} className="h-full">
               <div
                 className="h-full liquid-glass rounded-xl p-5 transition-transform duration-300 hover:-translate-y-1"
               >

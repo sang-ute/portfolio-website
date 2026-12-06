@@ -31,6 +31,7 @@ import {
 import { PROJECTS, Project } from "@/data/portfolio";
 import { TechLogo } from "./TechLogos";
 import { Reveal } from "./Reveal";
+import { RevealHeading, Words } from "./RevealHeading";
 
 const filterTabs: {
   id: Project["category"];
@@ -100,9 +101,9 @@ export function Projects() {
               <Layers3 className="h-4 w-4 text-[var(--fg)]" />
               03 / Selected work
             </p>
-            <h2 className="text-4xl font-semibold tracking-[-0.07em] text-[var(--fg)] sm:text-6xl">
-              Built to work.
-            </h2>
+            <RevealHeading className="text-4xl font-semibold tracking-[-0.07em] text-[var(--fg)] sm:text-6xl">
+              <Words text="Built to work." />
+            </RevealHeading>
             <p className="mt-4 max-w-xl text-sm leading-6 text-[var(--mut)] sm:text-base">
               Backend systems, cloud infrastructure on AWS, microservices, and distributed architectures.
             </p>
@@ -152,7 +153,7 @@ export function Projects() {
                 key={project.title}
                 className="editorial-card group flex flex-col justify-between h-full rounded-2xl p-6 sm:p-7 relative overflow-hidden"
               >
-                <Reveal delay={(pIdx % 2) * 0.1} distance={28} amount={0.2} className="relative z-10 flex flex-1 flex-col">
+                <Reveal variant={pIdx % 2 === 0 ? "left" : "right"} delay={(pIdx % 2) * 0.1} distance={28} amount={0.2} className="relative z-10 flex flex-1 flex-col">
                 {/* Upper Content: flex-1 ensures the footer parts stay locked to the bottom */}
                 <div className="relative z-10 flex flex-col flex-1">
                   {/* Top Bar: Icon + Badge + GitHub */}

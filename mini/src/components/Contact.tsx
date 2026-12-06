@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
+import { RevealHeading, Words } from "./RevealHeading";
 
 interface ContactProps {
   onNotify: (msg: string) => void;
@@ -56,10 +57,10 @@ export function Contact({ onNotify }: ContactProps) {
         </div>
 
         <div className="mb-10 max-w-2xl">
-          <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
-            Let&apos;s{" "}
-            <span className="text-[var(--mut)]">connect.</span>
-          </h2>
+          <RevealHeading className="text-4xl font-medium leading-[1.08] tracking-[-0.06em] text-[var(--fg)] sm:text-5xl lg:text-6xl">
+            <Words text="Let's" />{" "}
+            <span className="text-[var(--mut)]"><Words text="connect." /></span>
+          </RevealHeading>
           <p className="mt-5 max-w-lg text-sm leading-7 text-[var(--mut)]">
             Reach out for software engineering opportunities, project
             collaborations, or cloud architecture discussions.
@@ -105,7 +106,7 @@ export function Contact({ onNotify }: ContactProps) {
                 ActionIcon: ExternalLink,
               },
             ].map(({ icon: Icon, label, value, href, action, ActionIcon }, idx) => (
-              <Reveal key={label} delay={idx * 0.08} distance={28} amount={0.2}>
+              <Reveal key={label} variant="left" delay={idx * 0.08} distance={28} amount={0.2}>
                 <div
                   className="editorial-card flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
                 >

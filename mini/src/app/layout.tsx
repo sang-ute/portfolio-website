@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -221,7 +222,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" className="scroll-smooth dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className="dark" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -230,6 +231,7 @@ export default function RootLayout({
       </head>
       <body className={`${jakarta.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-white selection:text-black`}>
         <MotionConfig reducedMotion="user">
+          <SmoothScroll />
           <ThemeProvider>{children}</ThemeProvider>
         </MotionConfig>
       </body>

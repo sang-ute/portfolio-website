@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { lockScroll } from "./SmoothScroll";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolio";
 import { SystemIllustration } from "./SystemIllustration";
@@ -30,6 +31,7 @@ export function SplashIntro({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lockScroll(true);
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setVisible(false);
     };
@@ -38,6 +40,7 @@ export function SplashIntro({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      lockScroll(false);
     };
   }, [visible]);
 

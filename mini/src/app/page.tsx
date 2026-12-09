@@ -14,6 +14,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { ResumeModal } from "@/components/ResumeModal";
 import { Reveal } from "@/components/Reveal";
+import { WorkWall } from "@/components/WorkWall";
 import { SplashIntro } from "@/components/SplashIntro";
 import { CustomCursor } from "@/components/CustomCursor";
 import { AmbientMesh } from "@/components/AmbientMesh";
@@ -67,9 +68,10 @@ export default function Home() {
       {/* Main content with SEO-compliant staggered scroll reveals */}
       <main className="relative z-10">
         <Hero ready={introDone} />
-        <Reveal distance={24} blur={false}><Metrics /></Reveal>
+        <div className="scene-fallback"><Reveal distance={24} blur={false}><Metrics /></Reveal></div>
         <Reveal distance={24} blur={false}><About onOpenResume={() => setResumeOpen(true)} /></Reveal>
         <Reveal distance={24} blur={false}><Experience /></Reveal>
+        <WorkWall />
         <Reveal distance={24} blur={false}><Projects /></Reveal>
         <Reveal distance={24} blur={false}><Skills /></Reveal>
         <Reveal distance={24} blur={false}><Education /></Reveal>

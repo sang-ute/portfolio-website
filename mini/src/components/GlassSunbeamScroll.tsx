@@ -1,18 +1,14 @@
 "use client";
 
 import React from "react";
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 
 export function GlassSunbeamScroll() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
 
-  // Smooth physics spring for realistic liquid inertia as user scrolls
-  const smoothY = useSpring(scrollYProgress, {
-    stiffness: 45,
-    damping: 18,
-    restDelta: 0.001,
-  });
+  // Lenis already supplies the inertia; a spring on top would just lag.
+  const smoothY = scrollYProgress;
 
   // Dynamic sunbeam light sweeps down and shifts angle through glass
   const sunBeamY = useTransform(smoothY, [0, 1], ["-10vh", "70vh"]);

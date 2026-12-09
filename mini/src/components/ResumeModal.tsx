@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { lockScroll } from "./SmoothScroll";
 import {
   Award,
   BriefcaseBusiness,
@@ -31,12 +30,10 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       if (event.key === "Escape") onClose();
     };
     document.body.style.overflow = "hidden";
-    lockScroll(true);
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      lockScroll(false);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -87,7 +84,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
         </header>
 
-        <div data-lenis-prevent className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+        <div className="overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
           <div className="border-b border-[var(--line)] pb-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--mut)]">
               {PERSONAL_INFO.role}

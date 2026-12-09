@@ -137,6 +137,7 @@ html {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-jakarta), system-ui, sans-serif;
+  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
@@ -144,7 +145,7 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-jakarta), system-ui, sans-serif;
-  overflow-x: clip;
+  overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -1132,33 +1133,4 @@ select option,
 select optgroup {
   background-color: var(--menu-bg);
   color: var(--fg);
-}
-
-/* ── Pinned scroll scenes ──────────────────────────────────────────────
-   Layout lives here (not in JS) so the static export renders the right
-   height on first paint. Keep the query in sync with SCENE_QUERY. */
-.scene-only {
-  display: none;
-}
-@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .scene-track {
-    position: relative;
-  }
-  /* In-flow runway: sticky only travels within the parent's content box,
-     so padding would not give the stage any room to stay pinned. */
-  .scene-track::after {
-    content: "";
-    display: block;
-    height: calc(var(--beats) * 100svh);
-  }
-  .scene-stage {
-    position: sticky;
-    top: var(--stage-top, 0px);
-  }
-  .scene-only {
-    display: block;
-  }
-  .scene-fallback {
-    display: none;
-  }
 }

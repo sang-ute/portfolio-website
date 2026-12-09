@@ -6,43 +6,41 @@ import { motion } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { CountUp } from "./CountUp";
 
-export const TELEMETRY = [
-  {
-    label: "p95 API Latency",
-    value: "18.4ms",
-    sub: "Optimized with Redis & gRPC",
-    trend: "-42% vs REST",
-    icon: Zap,
-    sparkline: "M0 18 Q 15 14, 30 16 T 60 8 T 90 11 T 120 4",
-  },
-  {
-    label: "Cloud Uptime & SLA",
-    value: "99.98%",
-    sub: "AWS Multi-AZ Availability",
-    trend: "Resilient Failover",
-    icon: Shield,
-    sparkline: "M0 12 Q 20 8, 40 10 T 80 5 T 100 6 T 120 4",
-  },
-  {
-    label: "Database Indexing",
-    value: "<12ms",
-    sub: "ACID Transactions & Query Tuning",
-    trend: "MySQL / DynamoDB",
-    icon: Database,
-    sparkline: "M0 20 Q 25 12, 50 14 T 80 6 T 105 8 T 120 3",
-  },
-  {
-    label: "Service Architecture",
-    value: "10x",
-    sub: "Throughput via gRPC Binary RPC",
-    trend: "Microservices Cluster",
-    icon: Cpu,
-    sparkline: "M0 22 Q 20 18, 45 10 T 75 8 T 100 5 T 120 2",
-  },
-];
-
 export function Metrics() {
-  const telemetryData = TELEMETRY;
+  const telemetryData = [
+    {
+      label: "p95 API Latency",
+      value: "18.4ms",
+      sub: "Optimized with Redis & gRPC",
+      trend: "-42% vs REST",
+      icon: Zap,
+      sparkline: "M0 18 Q 15 14, 30 16 T 60 8 T 90 11 T 120 4",
+    },
+    {
+      label: "Cloud Uptime & SLA",
+      value: "99.98%",
+      sub: "AWS Multi-AZ Availability",
+      trend: "Resilient Failover",
+      icon: Shield,
+      sparkline: "M0 12 Q 20 8, 40 10 T 80 5 T 100 6 T 120 4",
+    },
+    {
+      label: "Database Indexing",
+      value: "<12ms",
+      sub: "ACID Transactions & Query Tuning",
+      trend: "MySQL / DynamoDB",
+      icon: Database,
+      sparkline: "M0 20 Q 25 12, 50 14 T 80 6 T 105 8 T 120 3",
+    },
+    {
+      label: "Service Architecture",
+      value: "10x",
+      sub: "Throughput via gRPC Binary RPC",
+      trend: "Microservices Cluster",
+      icon: Cpu,
+      sparkline: "M0 22 Q 20 18, 45 10 T 75 8 T 100 5 T 120 2",
+    },
+  ];
 
   return (
     <section className="border-y border-[var(--line)] bg-[var(--card)]/30 backdrop-blur-xl">
